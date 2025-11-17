@@ -1,0 +1,341 @@
+.attendance-dashboard {
+  max-width: 1200px;
+  margin: 0 auto;
+  animation: fadeIn 0.5s ease;
+}
+
+.page-header {
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #dee2e6;
+}
+
+.page-header h1 {
+  color: #343a40;
+  margin-bottom: 8px;
+}
+
+.page-header p {
+  color: #6c757d;
+  font-size: 16px;
+}
+
+.form-control-large {
+  width: 100%;
+  padding: 12px 15px;
+  margin: 0;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  background-color: white;
+  transition: all 0.3s ease;
+}
+
+.form-control-large:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+  background-color: #f8f9ff;
+}
+
+.view-toggle {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.btn-toggle {
+  padding: 12px 24px;
+  border: 2px solid #dee2e6;
+  background-color: white;
+  color: #343a40;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.btn-toggle:hover {
+  border-color: #007bff;
+  color: #007bff;
+  transform: translateY(-2px);
+}
+
+.btn-toggle.active {
+  background-color: #007bff;
+  color: white;
+  border-color: #007bff;
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.25);
+}
+
+/* Date Picker */
+.date-picker-container {
+  margin-bottom: 30px;
+}
+
+.date-picker-container label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 500;
+  color: #343a40;
+}
+
+.date-picker-container input[type="date"] {
+  padding: 10px 12px;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  font-size: 14px;
+  max-width: 250px;
+}
+
+/* Attendance Table */
+.attendance-table-container {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  margin-top: 20px;
+}
+
+.attendance-table-container table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.attendance-table-container thead {
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+  color: white;
+}
+
+.attendance-table-container th {
+  padding: 15px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: none;
+}
+
+.attendance-table-container td {
+  padding: 15px;
+  border-bottom: 1px solid #dee2e6;
+  vertical-align: middle;
+}
+
+.attendance-table-container tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+.attendance-table-container tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Status Buttons */
+.btn-status {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  min-width: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-status:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-status.present {
+  background-color: #28a745;
+  color: white;
+}
+
+.btn-status.absent {
+  background-color: #dc3545;
+  color: white;
+}
+
+.btn-status.justified {
+  background-color: #ffc107;
+  color: #333;
+}
+
+.btn-status.inactive {
+  background-color: #e9ecef;
+  color: #6c757d;
+}
+
+/* Summary Table */
+.summary-table-container {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  margin-top: 20px;
+}
+
+.summary-table-container table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.summary-table-container thead {
+  background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+  color: white;
+}
+
+.summary-table-container th {
+  padding: 15px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: none;
+}
+
+.summary-table-container td {
+  padding: 15px;
+  border-bottom: 1px solid #dee2e6;
+  vertical-align: middle;
+  text-align: center;
+}
+
+.summary-table-container td:first-child {
+  text-align: left;
+}
+
+.summary-table-container tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+.summary-table-container tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Percentage Badge */
+.percentage-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 13px;
+  display: inline-block;
+}
+
+.percentage-badge.good {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.percentage-badge.warning {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.percentage-badge.danger {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+/* Loading */
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: #6c757d;
+}
+
+.spinner {
+  border: 3px solid #f0f0f0;
+  border-top: 3px solid #007bff;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin: 20px auto;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .view-toggle {
+    flex-direction: column;
+  }
+
+  .btn-toggle {
+    width: 100%;
+    text-align: center;
+  }
+
+  .attendance-table-container,
+  .summary-table-container {
+    overflow-x: auto;
+  }
+
+  .attendance-table-container th,
+  .attendance-table-container td,
+  .summary-table-container th,
+  .summary-table-container td {
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  .btn-status {
+    padding: 6px 8px;
+    font-size: 12px;
+    min-width: 35px;
+  }
+
+  .page-header h1 {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .attendance-table-container,
+  .summary-table-container {
+    font-size: 12px;
+  }
+
+  .attendance-table-container th,
+  .attendance-table-container td,
+  .summary-table-container th,
+  .summary-table-container td {
+    padding: 8px;
+  }
+
+  .page-header h1 {
+    font-size: 20px;
+  }
+
+  .page-header p {
+    font-size: 14px;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

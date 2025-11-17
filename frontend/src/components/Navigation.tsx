@@ -1,4 +1,5 @@
 import React from 'react';
+import './Navigation.css';
 
 interface NavigationProps {
   currentPage: 'attendance' | 'grades' | 'classes' | 'home';
@@ -7,69 +8,46 @@ interface NavigationProps {
 
 export const Navigation: React.FC<NavigationProps> = ({ currentPage, onNavigate }) => {
   return (
-    <nav style={{
-      backgroundColor: '#333',
-      padding: '0 20px',
-      display: 'flex',
-      alignItems: 'center',
-      gap: '20px',
-    }}>
-      <h1 style={{ color: 'white', margin: '0', padding: '20px 0' }}>
-        📚 Dashboard Escolar
-      </h1>
-      <div style={{ marginLeft: 'auto', display: 'flex', gap: '10px' }}>
-        <button
-          onClick={() => onNavigate('home')}
-          style={{
-            padding: '10px 15px',
-            backgroundColor: currentPage === 'home' ? '#007bff' : 'transparent',
-            color: 'white',
-            border: 'none',
-            cursor: 'pointer',
-            borderRadius: '4px',
-          }}
-        >
-          Home
-        </button>
-        <button
-          onClick={() => onNavigate('attendance')}
-          style={{
-            padding: '10px 15px',
-            backgroundColor: currentPage === 'attendance' ? '#007bff' : 'transparent',
-            color: 'white',
-            border: 'none',
-            cursor: 'pointer',
-            borderRadius: '4px',
-          }}
-        >
-          Presenças
-        </button>
-        <button
-          onClick={() => onNavigate('grades')}
-          style={{
-            padding: '10px 15px',
-            backgroundColor: currentPage === 'grades' ? '#007bff' : 'transparent',
-            color: 'white',
-            border: 'none',
-            cursor: 'pointer',
-            borderRadius: '4px',
-          }}
-        >
-          Notas
-        </button>
-        <button
-          onClick={() => onNavigate('classes')}
-          style={{
-            padding: '10px 15px',
-            backgroundColor: currentPage === 'classes' ? '#007bff' : 'transparent',
-            color: 'white',
-            border: 'none',
-            cursor: 'pointer',
-            borderRadius: '4px',
-          }}
-        >
-          Turmas
-        </button>
+    <nav className="navbar">
+      <div className="navbar-container">
+        <div className="navbar-brand" onClick={() => onNavigate('home')}>
+          <div className="navbar-logo">📚</div>
+          <h1>Dashboard Escolar</h1>
+        </div>
+        <ul className="navbar-menu">
+          <li>
+            <button
+              className={`nav-link ${currentPage === 'home' ? 'active' : ''}`}
+              onClick={() => onNavigate('home')}
+            >
+              🏠 Home
+            </button>
+          </li>
+          <li>
+            <button
+              className={`nav-link ${currentPage === 'attendance' ? 'active' : ''}`}
+              onClick={() => onNavigate('attendance')}
+            >
+              📋 Presenças
+            </button>
+          </li>
+          <li>
+            <button
+              className={`nav-link ${currentPage === 'grades' ? 'active' : ''}`}
+              onClick={() => onNavigate('grades')}
+            >
+              ⭐ Notas
+            </button>
+          </li>
+          <li>
+            <button
+              className={`nav-link ${currentPage === 'classes' ? 'active' : ''}`}
+              onClick={() => onNavigate('classes')}
+            >
+              👥 Turmas
+            </button>
+          </li>
+        </ul>
       </div>
     </nav>
   );

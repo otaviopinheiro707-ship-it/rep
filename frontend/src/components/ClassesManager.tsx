@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { classesAPI, schoolsAPI, studentsAPI } from '../services/api';
 import { Class, School, Student } from '../types';
+import './ClassesManager.css';
 
 export const ClassesManager: React.FC = () => {
   const [schools, setSchools] = useState<School[]>([]);

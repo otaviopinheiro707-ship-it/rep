@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { attendanceAPI, classesAPI, studentsAPI } from '../services/api';
 import { Class, Student, Attendance, AttendanceSummary } from '../types';
+import './AttendanceDashboard.css';
 
 export const AttendanceDashboard: React.FC = () => {
   const [schools] = useState<any[]>([]);

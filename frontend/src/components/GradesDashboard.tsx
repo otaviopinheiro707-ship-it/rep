@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { gradesAPI, classesAPI, studentsAPI, subjectsAPI } from '../services/api';
 import { Class, Student, Grade, GradeSummary, Subject } from '../types';
+import './GradesDashboard.css';
 
 export const GradesDashboard: React.FC = () => {
   const [selectedClass, setSelectedClass] = useState<string>('');

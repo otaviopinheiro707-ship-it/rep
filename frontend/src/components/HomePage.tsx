@@ -1,116 +1,133 @@
 import React from 'react';
+import './HomePage.css';
 
 export const HomePage: React.FC = () => {
   return (
-    <div style={{
-      padding: '40px 20px',
-      maxWidth: '1200px',
-      margin: '0 auto',
-    }}>
-      <h1>Bem-vindo ao Dashboard Escolar</h1>
-      <p style={{ fontSize: '18px', color: '#666' }}>
-        Sistema de gerenciamento de presenças, faltas e notas para escolas
-      </p>
-
-      <div style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-        gap: '20px',
-        marginTop: '40px',
-      }}>
-        <div style={{
-          padding: '20px',
-          border: '1px solid #ddd',
-          borderRadius: '8px',
-          boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
-        }}>
-          <h2>📋 Presenças</h2>
-          <p>
-            Marque as presenças, ausências e faltas justificadas dos alunos.
-            Acompanhe a frequência em tempo real com gráficos e relatórios detalhados.
+    <div className="home-page">
+      <div className="hero-section">
+        <div className="hero-content">
+          <h1 className="hero-title">Bem-vindo ao Dashboard Escolar</h1>
+          <p className="hero-subtitle">
+            Sistema completo de gerenciamento de presenças, faltas e notas para escolas
           </p>
-        </div>
-
-        <div style={{
-          padding: '20px',
-          border: '1px solid #ddd',
-          borderRadius: '8px',
-          boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
-        }}>
-          <h2>⭐ Notas</h2>
-          <p>
-            Registre as notas dos alunos por disciplina.
-            Calcule médias automáticas e acompanhe o desempenho acadêmico.
-          </p>
-        </div>
-
-        <div style={{
-          padding: '20px',
-          border: '1px solid #ddd',
-          borderRadius: '8px',
-          boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
-        }}>
-          <h2>👥 Turmas</h2>
-          <p>
-            Gerencie turmas e alunos facilmente.
-            Adicione, edite e remova alunos conforme necessário.
-          </p>
-        </div>
-
-        <div style={{
-          padding: '20px',
-          border: '1px solid #ddd',
-          borderRadius: '8px',
-          boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
-        }}>
-          <h2>📊 Relatórios</h2>
-          <p>
-            Gere relatórios completos de frequência e desempenho.
-            Exporte dados para análise e acompanhamento de progresso.
-          </p>
-        </div>
-
-        <div style={{
-          padding: '20px',
-          border: '1px solid #ddd',
-          borderRadius: '8px',
-          boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
-        }}>
-          <h2>🏫 Multi-escola</h2>
-          <p>
-            Suporte para múltiplas escolas em um único sistema.
-            Isolamento de dados por escola com administração centralizada.
-          </p>
-        </div>
-
-        <div style={{
-          padding: '20px',
-          border: '1px solid #ddd',
-          borderRadius: '8px',
-          boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
-        }}>
-          <h2>⚙️ Configurável</h2>
-          <p>
-            Personalize pesos de notas, períodos de avaliação e regras de presença.
-            Adapte o sistema às necessidades da sua instituição.
-          </p>
+          <div className="hero-stats">
+            <div className="stat">
+              <span className="stat-number">∞</span>
+              <span className="stat-label">Escolas</span>
+            </div>
+            <div className="stat">
+              <span className="stat-number">∞</span>
+              <span className="stat-label">Alunos</span>
+            </div>
+            <div className="stat">
+              <span className="stat-number">∞</span>
+              <span className="stat-label">Registros</span>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div style={{
-        marginTop: '40px',
-        padding: '20px',
-        backgroundColor: '#f0f0f0',
-        borderRadius: '8px',
-        textAlign: 'center',
-      }}>
-        <h2>Como começar?</h2>
-        <p>
-          1. Crie uma escola <br />
-          2. Adicione turmas <br />
-          3. Adicione alunos <br />
-          4. Comece a registrar presenças e notas
-        </p>
+      <div className="features-section">
+        <h2 className="section-title">Principais Funcionalidades</h2>
+        <div className="features-grid">
+          <div className="feature-card">
+            <div className="feature-icon">📋</div>
+            <h3>Controle de Presenças</h3>
+            <p>
+              Marque presenças, ausências e faltas justificadas. Acompanhe a frequência em tempo real
+              com cálculo automático de percentuais.
+            </p>
+          </div>
+
+          <div className="feature-card">
+            <div className="feature-icon">⭐</div>
+            <h3>Gestão de Notas</h3>
+            <p>
+              Registre notas por disciplina com cálculo automático de médias.
+              Suporte a pesos e múltiplas avaliações.
+            </p>
+          </div>
+
+          <div className="feature-card">
+            <div className="feature-icon">👥</div>
+            <h3>Gerenciamento de Alunos</h3>
+            <p>
+              Adicione, edite e organize alunos por turma.
+              Registre dados de contato do responsável.
+            </p>
+          </div>
+
+          <div className="feature-card">
+            <div className="feature-icon">📊</div>
+            <h3>Relatórios e Análises</h3>
+            <p>
+              Gere relatórios de frequência e desempenho.
+              Visualize tendências e identifique pontos de melhoria.
+            </p>
+          </div>
+
+          <div className="feature-card">
+            <div className="feature-icon">🏫</div>
+            <h3>Multi-Escola</h3>
+            <p>
+              Suporte para múltiplas escolas com isolamento de dados.
+              Administração centralizada e flexível.
+            </p>
+          </div>
+
+          <div className="feature-card">
+            <div className="feature-icon">⚙️</div>
+            <h3>Altamente Configurável</h3>
+            <p>
+              Personalize pesos de notas, períodos de avaliação e regras.
+              Adapte o sistema à sua instituição.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div className="getting-started-section">
+        <h2 className="section-title">Como Começar?</h2>
+        <div className="steps-container">
+          <div className="step">
+            <div className="step-number">1</div>
+            <h3>Crie uma Escola</h3>
+            <p>Registre os dados básicos da sua instituição</p>
+          </div>
+          <div className="step-arrow">→</div>
+          <div className="step">
+            <div className="step-number">2</div>
+            <h3>Adicione Turmas</h3>
+            <p>Crie as turmas e séries disponíveis</p>
+          </div>
+          <div className="step-arrow">→</div>
+          <div className="step">
+            <div className="step-number">3</div>
+            <h3>Registre Alunos</h3>
+            <p>Adicione os alunos a cada turma</p>
+          </div>
+          <div className="step-arrow">→</div>
+          <div className="step">
+            <div className="step-number">4</div>
+            <h3>Comece a Usar</h3>
+            <p>Marque presenças e registre notas</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="info-section">
+        <div className="info-card info-card-primary">
+          <h3>📱 Responsivo</h3>
+          <p>Funciona perfeitamente em desktop, tablet e dispositivos móveis</p>
+        </div>
+        <div className="info-card info-card-success">
+          <h3>⚡ Rápido</h3>
+          <p>Interface otimizada para melhor desempenho e experiência</p>
+        </div>
+        <div className="info-card info-card-info">
+          <h3>🔒 Seguro</h3>
+          <p>Dados isolados por escola com controle de acesso</p>
+        </div>
       </div>
     </div>
   );
