@@ -1,5 +1,6 @@
 import express from 'express';
 import cors from 'cors';
+import path from 'path';
 import { initializeDatabase } from './database/init';
 
 // Import routes
@@ -16,6 +17,10 @@ const PORT = process.env.PORT || 5000;
 // Middleware
 app.use(cors());
 app.use(express.json());
+
+// Servir arquivos estáticos do frontend
+const frontendPath = path.join(__dirname, '../../frontend/dist');
+app.use(express.static(frontendPath));
 
 // Initialize database
 initializeDatabase().then(() => {
@@ -38,6 +43,11 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'OK', message: 'School Dashboard API is running' });
 });
 
+// SPA fallback - servir index.html para qualquer rota não reconhecida
+app.get('*', (req, res) => {
+  res.sendFile(path.join(frontendPath, 'index.html'));
+});
+
 // Error handling middleware
 app.use((err: any, req: express.Request, res: express.Response, next: express.NextFunction) => {
   console.error('Error:', err);
@@ -46,5 +56,7 @@ app.use((err: any, req: express.Request, res: express.Response, next: express.Ne
 
 // Start server
 app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
+  console.log(`\n🚀 Server running on http://localhost:${PORT}`);
+  console.log(`📱 Open your browser and navigate to http://localhost:${PORT}`);
+  console.log(`📊 API available at http://localhost:${PORT}/api\n`);
 });
