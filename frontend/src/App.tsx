@@ -4,10 +4,13 @@ import HomePage from './components/HomePage';
 import AttendanceDashboard from './components/AttendanceDashboard';
 import GradesDashboard from './components/GradesDashboard';
 import ClassesManager from './components/ClassesManager';
+import SlackHub from './components/SlackHub';
 import './App.css';
 
+type Page = 'attendance' | 'grades' | 'classes' | 'home' | 'slack';
+
 function App() {
-  const [currentPage, setCurrentPage] = useState<'attendance' | 'grades' | 'classes' | 'home'>('home');
+  const [currentPage, setCurrentPage] = useState<Page>('home');
 
   const renderPage = () => {
     switch (currentPage) {
@@ -17,6 +20,8 @@ function App() {
         return <GradesDashboard />;
       case 'classes':
         return <ClassesManager />;
+      case 'slack':
+        return <SlackHub />;
       case 'home':
       default:
         return <HomePage />;
@@ -25,7 +30,7 @@ function App() {
 
   return (
     <div className="app">
-      <Navigation currentPage={currentPage} onNavigate={setCurrentPage} />
+      <Navigation currentPage={currentPage} onNavigate={(p) => setCurrentPage(p as Page)} />
       <main>
         {renderPage()}
       </main>

@@ -10,12 +10,17 @@ import studentsRouter from './routes/students';
 import attendanceRouter from './routes/attendance';
 import gradesRouter from './routes/grades';
 import subjectsRouter from './routes/subjects';
+import slackRouter from './slack/index';
 
 const app = express();
 const PORT = process.env.PORT || 5000;
 
 // Middleware
 app.use(cors());
+
+// Raw body needed for Slack signature verification — must be before express.json()
+app.use('/api/slack/events', express.raw({ type: 'application/json' }));
+
 app.use(express.json());
 
 // Servir arquivos estáticos do frontend
@@ -31,6 +36,7 @@ initializeDatabase().then(() => {
 });
 
 // Routes
+app.use('/api/slack', slackRouter);
 app.use('/api/schools', schoolsRouter);
 app.use('/api/classes', classesRouter);
 app.use('/api/students', studentsRouter);

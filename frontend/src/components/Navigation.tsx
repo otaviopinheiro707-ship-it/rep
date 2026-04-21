@@ -2,8 +2,8 @@ import React from 'react';
 import './Navigation.css';
 
 interface NavigationProps {
-  currentPage: 'attendance' | 'grades' | 'classes' | 'home';
-  onNavigate: (page: 'attendance' | 'grades' | 'classes' | 'home') => void;
+  currentPage: 'attendance' | 'grades' | 'classes' | 'home' | 'slack';
+  onNavigate: (page: 'attendance' | 'grades' | 'classes' | 'home' | 'slack') => void;
 }
 
 export const Navigation: React.FC<NavigationProps> = ({ currentPage, onNavigate }) => {
@@ -45,6 +45,14 @@ export const Navigation: React.FC<NavigationProps> = ({ currentPage, onNavigate 
               onClick={() => onNavigate('classes')}
             >
               👥 Turmas
+            </button>
+          </li>
+          <li>
+            <button
+              className={`nav-link ${currentPage === 'slack' ? 'active' : ''}`}
+              onClick={() => onNavigate('slack')}
+            >
+              💬 Slack Hub
             </button>
           </li>
         </ul>

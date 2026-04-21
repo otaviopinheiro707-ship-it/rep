@@ -107,6 +107,46 @@ export function initializeDatabase(): Promise<void> {
           created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
           FOREIGN KEY (school_id) REFERENCES schools(id)
         )
+      `);
+
+      // Tabelas do Slack Hub
+      db.run(`
+        CREATE TABLE IF NOT EXISTS slack_workspace (
+          id TEXT PRIMARY KEY,
+          team_id TEXT UNIQUE NOT NULL,
+          team_name TEXT NOT NULL,
+          bot_token TEXT NOT NULL,
+          bot_user_id TEXT DEFAULT '',
+          created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+        )
+      `);
+
+      db.run(`
+        CREATE TABLE IF NOT EXISTS slack_message_queue (
+          id TEXT PRIMARY KEY,
+          workspace_id TEXT NOT NULL,
+          channel_id TEXT NOT NULL,
+          channel_name TEXT DEFAULT '',
+          thread_ts TEXT,
+          user_id TEXT NOT NULL,
+          user_name TEXT DEFAULT '',
+          original_message TEXT NOT NULL,
+          suggested_reply TEXT DEFAULT '',
+          edited_reply TEXT,
+          status TEXT CHECK(status IN ('pending','approved','rejected','sent')) DEFAULT 'pending',
+          created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+          updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+        )
+      `);
+
+      db.run(`
+        CREATE TABLE IF NOT EXISTS slack_broadcast_lists (
+          id TEXT PRIMARY KEY,
+          workspace_id TEXT NOT NULL,
+          name TEXT NOT NULL,
+          channel_ids TEXT NOT NULL DEFAULT '[]',
+          created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+        )
       `, (err) => {
         if (err) reject(err);
         else resolve();
